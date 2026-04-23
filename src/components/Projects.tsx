@@ -4,8 +4,31 @@ import { useState } from "react";
 import SectionHeading from "./SectionHeading";
 import { portfolioData } from "@/data/portfolio";
 
+type ProjectDetails = {
+  problem: string;
+  overview: string;
+  features: string[];
+  mlConcepts: string[];
+  algorithms?: string[];
+  workflow: string[];
+  challenges?: string[];
+  improvements?: string[];
+};
+
+type Project = {
+  title: string;
+  description: string;
+  tech: string[];
+  github: string;
+  demoType?: "gif" | "html";
+  demo?: string;
+  gif?: string;
+  details: ProjectDetails;
+};
+
+
 export default function Projects() {
-  const [active, setActive] = useState(null);
+  const [active, setActive] = useState<number | null>(null);
 
   const projects = portfolioData.projects;
 
@@ -24,18 +47,12 @@ export default function Projects() {
         {projects.map((project, index) => {
           const isActive = active === index;
 
+          const resolvedDemo = String(project.demo ?? project.gif ?? "");
+
           const resolvedDemoType =
             project.demoType ??
-            (project.demo?.endsWith(".html")
-              ? "html"
-              : project.demo?.endsWith(".gif")
-                ? "gif"
-                : project.gif?.endsWith(".html")
-                  ? "html"
-                  : "gif");
-
-          const resolvedDemo = project.demo ?? project.gif ?? "";
-
+            (resolvedDemo.toLowerCase().endsWith(".html") ? "html" : "gif");
+            
           return (
             <article
               key={project.title}

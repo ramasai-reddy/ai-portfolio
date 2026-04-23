@@ -8,7 +8,7 @@ export default function SectionHeading({
   eyebrow,
   title,
   description,
-}) {
+}: SectionHeadingProps) {
   return (
     <div className="mb-12 max-w-3xl">
       {eyebrow ? (

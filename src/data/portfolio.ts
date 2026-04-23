@@ -130,6 +130,7 @@ export const portfolioData = {
       description:
         "AI-powered transaction investigation system combining anomaly detection, rule-based scoring, and LLM explanations.",
 
+      demoType: "gif",
       gif: "/projects/transaction.gif",
 
       github:
@@ -259,7 +260,8 @@ export const portfolioData = {
 
       description:
         "Retail defect analysis system using ML classification and agent-based reasoning.",
-
+      
+        demoType: "gif",
       gif: "/projects/defect.gif",
 
       github:
@@ -314,6 +316,7 @@ export const portfolioData = {
       description:
         "Streamlit-based ML assistant that recommends algorithms, performs EDA, and trains models.",
 
+      demoType: "gif",
       gif: "/projects/ml-chooser.gif",
 
       github:
